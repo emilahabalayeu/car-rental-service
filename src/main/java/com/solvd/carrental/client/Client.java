@@ -6,6 +6,7 @@ import com.solvd.carrental.interfaces.Payable;
 import java.util.Objects;
 
 public class Client extends Person implements Payable {
+    private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(Client.class);
 
     private String type;
     private Address address;
@@ -72,6 +73,6 @@ public class Client extends Person implements Payable {
 
     @Override
     public void pay() {
-        System.out.println("Client " + firstName + " " + lastName + " is paying deposit.");
+        logger.info("Client " + firstName + " " + lastName + " is paying deposit.");
     }
 }

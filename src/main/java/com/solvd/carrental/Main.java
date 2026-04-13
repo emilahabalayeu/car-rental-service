@@ -19,12 +19,16 @@ import com.solvd.carrental.vehicle.Insurance;
 import com.solvd.carrental.base.Vehicle;
 import com.solvd.carrental.vehicle.Truck;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.function.*;
 
 public class Main {
+
+    private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(Main.class);
+
     public static void main(String[] args) {
 
         Engine engine1 = new Engine(160, 130);
@@ -88,15 +92,15 @@ public class Main {
         carRentalCompany1.printAllClients();
         carRentalCompany1.printAllVehicles();
         carRentalCompany1.printAllBookings();
-        System.out.println("First client: " + carRentalCompany1.getFirstClient().getFirstName());
+        logger.info("First client: " + carRentalCompany1.getFirstClient().getFirstName());
 
         Pair<String, Integer> rentalInfo = new Pair<>("Toyota", 7);
-        System.out.println("Rental info: " + rentalInfo);
+        logger.info("Rental info: " + rentalInfo);
 
         RentalRepository<Client> clientRepository = new RentalRepository<>();
         clientRepository.add(client1);
-        System.out.println("Repository size: " + clientRepository.size());
-        System.out.println("First in repository: " + clientRepository.get(0).getFirstName());
+        logger.info("Repository size: " + clientRepository.size());
+        logger.info("First in repository: " + clientRepository.get(0).getFirstName());
 
         BookingRecord bookingRecord = new BookingRecord(
                 client1.getFirstName() + " " + client1.getLastName(),
@@ -104,53 +108,53 @@ public class Main {
                 7,
                 BookingStatus.CONFIRMED.getDisplayName()
         );
-        System.out.println("Booking record: " + bookingRecord);
+        logger.info("Booking record: " + bookingRecord);
 
         // 3 кастомных лямбды
         RentalValidator<Vehicle> isAvailableValidator = vehicle -> vehicle.isAvailable();
-        System.out.println("Is car available: " + isAvailableValidator.validate(car1));
+        logger.info("Is car available: " + isAvailableValidator.validate(car1));
 
         PriceCalculator calculator = (days, pricePerDay) -> days * pricePerDay;
-        System.out.println("Total price: " + calculator.calculate(7, 100.0));
+        logger.info("Total price: " + calculator.calculate(7, 100.0));
 
         BookingFormatter formatter = (clientName, vehicleBrand, days) ->
                 "Booking: " + clientName + " rented " + vehicleBrand + " for " + days + " days";
-        System.out.println(formatter.format("Ivan Ivanov", "Toyota", 7));
+        logger.info(formatter.format("Ivan Ivanov", "Toyota", 7));
 
         // 5 лямбд из java.util.function
         Predicate<Vehicle> hasInsurance = vehicle -> vehicle.getInsurance() != null;
-        System.out.println("Car has insurance: " + hasInsurance.test(car1));
+        logger.info("Car has insurance: " + hasInsurance.test(car1));
 
         Function<Client, String> getFullName = client -> client.getFirstName() + " " + client.getLastName();
-        System.out.println("Full name: " + getFullName.apply(client1));
+        logger.info("Full name: " + getFullName.apply(client1));
 
-        Consumer<Booking> printBooking = booking -> System.out.println("Booking for: " + booking.getClient().getFirstName());
+        Consumer<Booking> printBooking = booking -> logger.info("Booking for: " + booking.getClient().getFirstName());
         printBooking.accept(booking1);
 
         Supplier<String> defaultCompanyName = () -> CarRentalCompany.getDefaultCompanyName();
-        System.out.println("Default company: " + defaultCompanyName.get());
+        logger.info("Default company: " + defaultCompanyName.get());
 
         BiFunction<Integer, Double, Double> totalPrice = (days, price) -> days * price;
-        System.out.println("Calculated price: " + totalPrice.apply(7, 100.0));
+        logger.info("Calculated price: " + totalPrice.apply(7, 100.0));
 
         // использование filterVehicles с лямбдой
         List<Vehicle> availableVehicles = carRentalCompany1.filterVehicles(vehicle -> vehicle.isAvailable());
-        System.out.println("Available vehicles: " + availableVehicles.size());
+        logger.info("Available vehicles: " + availableVehicles.size());
 
         // stream 6 - map + collect
         List<String> vehicleBrands = carRentalCompany1.getVehicles().stream()
                 .map(Vehicle::getBrand)
                 .collect(java.util.stream.Collectors.toList());
-        System.out.println("Vehicle brands: " + vehicleBrands);
+        logger.info("Vehicle brands: " + vehicleBrands);
 
         // stream 7 - count
         long availableCount = carRentalCompany1.getVehicles().stream()
                 .filter(Vehicle::isAvailable)
                 .count();
-        System.out.println("Available vehicles count: " + availableCount);
+        logger.info("Available vehicles count: " + availableCount);
 
         // Runnable
-        Runnable printCompanyInfo = () -> System.out.println("Company: " + carRentalCompany1.getName());
+        Runnable printCompanyInfo = () -> logger.info("Company: " + carRentalCompany1.getName());
         printCompanyInfo.run();
 
         ReflectionService reflectionService = new ReflectionService();
@@ -160,9 +164,16 @@ public class Main {
         try {
             carRentalCompany1.connectToDatabase();
         } catch (DatabaseConnectionException e) {
-            System.out.println("Error: " + e.getMessage());
+            logger.error("Error: " + e.getMessage());
         } finally {
-            System.out.println("Database connection attempt finished.");
+            logger.info("Database connection attempt finished.");
+        }
+
+        WordCounter wordCounter = new WordCounter();
+        try {
+            wordCounter.countUniqueWords();
+        } catch (IOException e) {
+            logger.error("Error reading file: " + e.getMessage());
         }
     }
 }

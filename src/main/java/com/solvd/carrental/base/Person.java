@@ -4,6 +4,7 @@ import com.solvd.carrental.client.ContactInfo;
 import com.solvd.carrental.interfaces.Contactable;
 
 public abstract class Person implements Contactable {
+    private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(Person.class);
 
     protected String firstName;
     protected String lastName;
@@ -18,7 +19,7 @@ public abstract class Person implements Contactable {
 
     @Override
     public void contact() {
-        System.out.println("Contacting: " + firstName + " " + lastName);
+        logger.info("Contacting: " + firstName + " " + lastName);
     }
 
     public void setContactInfo(ContactInfo contactInfo) {

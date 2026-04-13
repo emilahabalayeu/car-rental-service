@@ -5,11 +5,13 @@ import java.util.List;
 
 public class RentalRepository<T> {
 
+    private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(RentalRepository.class);
+
     private List<T> items = new ArrayList<>();
 
     public void add(T item) {
         items.add(item);
-        System.out.println("Added: " + item);
+        logger.info("Added: " + item);
     }
 
     public T get(int index) {

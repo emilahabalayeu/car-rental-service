@@ -2,16 +2,18 @@ package com.solvd.carrental;
 
 public class RentalLogger implements AutoCloseable {
 
+    private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(RentalLogger.class);
+
     public RentalLogger() {
-        System.out.println("com.solvd.carrental.RentalLogger opened.");
+        logger.info("com.solvd.carrental.RentalLogger opened.");
     }
 
     public void log(String message) {
-        System.out.println("LOG: " + message);
+        logger.info("LOG: " + message);
     }
 
     @Override
     public void close() {
-        System.out.println("com.solvd.carrental.RentalLogger closed.");
+        logger.info("com.solvd.carrental.RentalLogger closed.");
     }
 }

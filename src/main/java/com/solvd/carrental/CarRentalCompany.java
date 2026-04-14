@@ -12,6 +12,8 @@ import java.util.function.Predicate;
 
 public class CarRentalCompany {
 
+    private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(CarRentalCompany.class);
+
     private String name;
     private List<Employee> employees = new ArrayList<>();
     private Set<Vehicle> vehicles = new HashSet<>();
@@ -21,7 +23,7 @@ public class CarRentalCompany {
     public static final int MAX_RENTAL_DAYS = 30;
 
     static {
-        System.out.println("CarRentalCompany class loaded. Max rental days: " + MAX_RENTAL_DAYS);
+        logger.info("CarRentalCompany class loaded. Max rental days: " + MAX_RENTAL_DAYS);
     }
 
     public CarRentalCompany(String name) {
@@ -29,7 +31,7 @@ public class CarRentalCompany {
     }
 
     public void printVehicleDescription(Vehicle vehicle) {
-        System.out.println(vehicle.getDescription());
+        logger.info(vehicle.getDescription());
     }
 
     public void processPayment(Payable payable) {
@@ -53,18 +55,18 @@ public class CarRentalCompany {
 
     public void addClient(Client client) {
         clients.add(client);
-        System.out.println("Client added: " + client.getFirstName());
+        logger.info("Client added: " + client.getFirstName());
     }
 
     public void removeClient(Client client) {
         clients.remove(client);
-        System.out.println("Client removed: " + client.getFirstName());
+        logger.info("Client removed: " + client.getFirstName());
     }
 
     public void printAllClients() {
-        System.out.println("Total clients: " + clients.size());
+        logger.info("Total clients: " + clients.size());
         clients.stream()
-                .forEach(client -> System.out.println("- " + client.getFirstName() + " " + client.getLastName()));
+                .forEach(client -> logger.info("- " + client.getFirstName() + " " + client.getLastName()));
     }
 
     public Client getFirstClient() {
@@ -76,12 +78,12 @@ public class CarRentalCompany {
 
     public void printAllVehicles() {
         vehicles.stream()
-                .forEach(vehicle -> System.out.println("- " + vehicle.getBrand()));
+                .forEach(vehicle -> logger.info("- " + vehicle.getBrand()));
     }
 
     public void printAllBookings() {
         bookings.entrySet().stream()
-                .forEach(entry -> System.out.println("Booking code: " + entry.getKey() + ", client: " + entry.getValue().getClient().getFirstName()));
+                .forEach(entry -> logger.info("Booking code: " + entry.getKey() + ", client: " + entry.getValue().getClient().getFirstName()));
     }
 
     public List<Vehicle> filterVehicles(Predicate<Vehicle> predicate) {

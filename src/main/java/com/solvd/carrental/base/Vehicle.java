@@ -10,6 +10,7 @@ import com.solvd.carrental.interfaces.Rentable;
 import java.util.Objects;
 
 public abstract class Vehicle implements Rentable, Insurable, Describable {
+    private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(Vehicle.class);
 
     private String type;
     private String brand;
@@ -31,12 +32,12 @@ public abstract class Vehicle implements Rentable, Insurable, Describable {
             throw new VehicleNotAvailableException("Vehicle " + getBrand() + " is not available!");
         }
         isAvailable = false;
-        System.out.println(getBrand() + " is now rented.");
+        logger.info(getBrand() + " is now rented.");
     }
 
     @Override
     public void insure() {
-        System.out.println(getBrand() + " is now insured.");
+        logger.info(getBrand() + " is now insured.");
     }
 
     public abstract String getDescription();

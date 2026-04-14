@@ -16,6 +16,8 @@ import com.solvd.carrental.annotations.RentalInfo;
 @RentalInfo(description = "Main booking class", author = "Emil")
 public class Booking extends BaseBooking implements Payable {
 
+    private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(Booking.class);
+
     private Client client;
     private Vehicle vehicle;
     private LocalDate bookingDate;
@@ -36,14 +38,14 @@ public class Booking extends BaseBooking implements Payable {
     public void confirmBooking() {
 
         if (vehicle.isAvailable()) {
-            System.out.println("Booking confirmed!"
+            logger.info("Booking confirmed!"
                     + "\nClient: " + client.getFirstName() + " " + client.getLastName()
                     + "\nVehicle: " + vehicle.getBrand()
                     + "\nDays: " + getRentalDays()
                     + "\nPrice: " + getRentalPrice()
                     + "\nDate: " + bookingDate);
         } else {
-            System.out.println("Vehicle is not available!");
+            logger.info("Vehicle is not available!");
         }
     }
 
@@ -52,7 +54,7 @@ public class Booking extends BaseBooking implements Payable {
         if (getRentalPrice() == null) {
             throw new PaymentFailedException("Payment failed - rental price is not set!");
         }
-        System.out.println("Payment of " + getRentalPrice() + " processed for " + client.getFirstName() + " " + client.getLastName());
+        logger.info("Payment of " + getRentalPrice() + " processed for " + client.getFirstName() + " " + client.getLastName());
     }
 
     @Override

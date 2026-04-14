@@ -36,3 +36,6 @@ bin/
 
 ### Maven ###
 target/
+
+logs/
+src/main/resources/result.txt

@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.*;
@@ -204,5 +205,22 @@ public class Main {
         }
 
         executor.shutdown();
+
+        ConnectionPool pool2 = ConnectionPool.getInstance(5);
+
+        for (int i = 1; i <= 7; i++) {
+            final int threadNum = i;
+            CompletableFuture.runAsync(() -> {
+                try {
+                    logger.info("CompletableFuture Thread-" + threadNum + " waiting for connection...");
+                    Connection connection = pool2.getConnection();
+                    connection.create();
+                    Thread.sleep(2000);
+                    pool2.releaseConnection(connection);
+                } catch (InterruptedException e) {
+                    logger.error("CompletableFuture Thread-" + threadNum + " interrupted");
+                }
+            });
+        }
     }
 }

@@ -23,6 +23,9 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.function.*;
 
 public class Main {
@@ -174,6 +177,50 @@ public class Main {
             wordCounter.countUniqueWords();
         } catch (IOException e) {
             logger.error("Error reading file: " + e.getMessage());
+        }
+
+        SimpleThread simpleThread = new SimpleThread("SimpleThread-1");
+        simpleThread.start();
+
+        Thread runnableThread = new Thread(new RunnableThread("RunnableThread-1"));
+        runnableThread.start();
+
+        ConnectionPool pool = ConnectionPool.getInstance(5);
+
+        ExecutorService executor = Executors.newFixedThreadPool(7);
+
+        for (int i = 1; i <= 7; i++) {
+            final int threadNum = i;
+            executor.submit(() -> {
+                try {
+                    logger.info("Thread-" + threadNum + " waiting for connection...");
+                    Connection connection = pool.getConnection();
+                    connection.create();
+                    Thread.sleep(2000);
+                    pool.releaseConnection(connection);
+                } catch (InterruptedException e) {
+                    logger.error("Thread-" + threadNum + " interrupted");
+                }
+            });
+        }
+
+        executor.shutdown();
+
+        ConnectionPool pool2 = ConnectionPool.getInstance(5);
+
+        for (int i = 1; i <= 7; i++) {
+            final int threadNum = i;
+            CompletableFuture.runAsync(() -> {
+                try {
+                    logger.info("CompletableFuture Thread-" + threadNum + " waiting for connection...");
+                    Connection connection = pool2.getConnection();
+                    connection.create();
+                    Thread.sleep(2000);
+                    pool2.releaseConnection(connection);
+                } catch (InterruptedException e) {
+                    logger.error("CompletableFuture Thread-" + threadNum + " interrupted");
+                }
+            });
         }
     }
 }

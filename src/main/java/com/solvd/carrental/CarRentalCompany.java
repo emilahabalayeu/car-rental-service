@@ -10,6 +10,8 @@ import com.solvd.carrental.interfaces.Payable;
 import java.util.*;
 import java.util.function.Predicate;
 
+@jakarta.xml.bind.annotation.XmlRootElement(name = "carRentalCompany")
+
 public class CarRentalCompany {
 
     private static final org.apache.logging.log4j.Logger logger = org.apache.logging.log4j.LogManager.getLogger(CarRentalCompany.class);
@@ -28,6 +30,9 @@ public class CarRentalCompany {
 
     public CarRentalCompany(String name) {
         this.name = name;
+    }
+
+    public CarRentalCompany() {
     }
 
     public void printVehicleDescription(Vehicle vehicle) {

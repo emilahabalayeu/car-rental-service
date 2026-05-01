@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carRentalCompany>
+    <name>Pupkin Cars &amp; Ko</name>
+
+    <vehicles>
+        <car>
+            <brand>Toyota</brand>
+            <type>Passenger car</type>
+            <available>true</available>
+            <insurance>
+                <policyNumber>345642</policyNumber>
+                <expiryDate>2025-12-31T00:00:00</expiryDate>
+            </insurance>
+        </car>
+    </vehicles>
+
+    <clients>
+        <client>
+            <firstName>Ivan</firstName>
+            <lastName>Ivanov</lastName>
+            <type>Individual client</type>
+        </client>
+    </clients>
+
+    <bookings>
+        <booking>
+            <rentalDays>7</rentalDays>
+            <rentalPrice>500.00</rentalPrice>
+            <confirmed>true</confirmed>
+            <bookingDate>2026-04-28T19:00:00</bookingDate>
+        </booking>
+    </bookings>
+
+</carRentalCompany>

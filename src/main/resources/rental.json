@@ -1,0 +1,29 @@
+{
+  "name": "Pupkin Cars & Ko",
+  "cars": [
+    {
+      "brand": "Toyota",
+      "type": "Passenger car",
+      "available": true,
+      "insurance": {
+        "policyNumber": "345642",
+        "expiryDate": "2025-12-31"
+      }
+    }
+  ],
+  "clients": [
+    {
+      "firstName": "Ivan",
+      "lastName": "Ivanov",
+      "type": "Individual client"
+    }
+  ],
+  "bookings": [
+    {
+      "rentalDays": 7,
+      "rentalPrice": 500.00,
+      "confirmed": true,
+      "bookingDate": "2026-04-28"
+    }
+  ]
+}

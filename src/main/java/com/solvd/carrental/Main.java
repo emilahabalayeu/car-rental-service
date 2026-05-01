@@ -18,6 +18,10 @@ import com.solvd.carrental.vehicle.Engine;
 import com.solvd.carrental.vehicle.Insurance;
 import com.solvd.carrental.base.Vehicle;
 import com.solvd.carrental.vehicle.Truck;
+import com.solvd.carrental.xml.DomParser;
+import com.solvd.carrental.xml.JacksonParser;
+import com.solvd.carrental.xml.JaxbParser;
+import com.solvd.carrental.xml.Parser;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -222,5 +226,14 @@ public class Main {
                 }
             });
         }
+
+        Parser domParser = new DomParser();
+        domParser.parse("src/main/resources/rental.xml");
+
+        Parser jaxbParser = new JaxbParser();
+        jaxbParser.parse("src/main/resources/rental.xml");
+
+        Parser jacksonParser = new JacksonParser();
+        jacksonParser.parse("src/main/resources/rental.json");
     }
 }
